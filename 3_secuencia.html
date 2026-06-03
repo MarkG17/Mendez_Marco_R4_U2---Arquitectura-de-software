@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>3. Diagrama Secuencia - Pixa</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; padding: 40px; display: flex; justify-content: center; }
+        .diagram-container { background-color: #ffffff; border: 1px solid #dcdcdc; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 30px; width: 100%; max-width: 950px; text-align: center; }
+        h2 { color: #2c3e50; font-size: 22px; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #2c3e50; padding-bottom: 10px; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ theme: 'base', themeVariables: { primaryColor: '#ffffff', primaryTextColor: '#2c3e50', primaryBorderColor: '#2c3e50', lineColor: '#2c3e50', fontFamily: 'Segoe UI' }});
+    </script>
+</head>
+<body>
+    <div class="diagram-container">
+        <h2>3. Diagrama de Secuencia (Interacción)</h2>
+        <div class="mermaid">
+            sequenceDiagram
+                actor U as Usuario/Cliente
+                participant MP as Módulo de Pago
+                participant MN as Módulo Notificaciones
+                participant PP as Proveedor de Pizza
+                participant SP as Staff Pixa
+
+                U->>MP: Confirma evento y realiza pago
+                MP-->>MN: Confirmación de transacción exitosa
+                MN->>PP: Envía notificación de orden (Detalles, Fecha, Hora)
+                
+                alt Proveedor acepta
+                    PP-->>MN: Acepta orden en tiempo límite
+                    MN-->>U: Notifica orden confirmada
+                else Proveedor cancela o Timeout
+                    PP-->>MN: Cancela orden / No responde
+                    MN->>SP: Notifica falta de confirmación
+                    SP->>PP: Comunicación directa (Última verificación)
+                    alt No se concreta con proveedor
+                        SP-->>Staff Pixa: Cocina interna toma la orden
+                    end
+                end
+        </div>
+    </div>
+</body>
+</html>

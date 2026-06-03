@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>4. Diagrama BPMN - Pixa</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; padding: 40px; display: flex; justify-content: center; }
+        .diagram-container { background-color: #ffffff; border: 1px solid #dcdcdc; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 30px; width: 100%; max-width: 1000px; text-align: center; }
+        h2 { color: #2c3e50; font-size: 22px; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #2c3e50; padding-bottom: 10px; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ theme: 'base', themeVariables: { primaryColor: '#ffffff', primaryTextColor: '#2c3e50', primaryBorderColor: '#2c3e50', lineColor: '#2c3e50', fontFamily: 'Segoe UI' }});
+    </script>
+</head>
+<body>
+    <div class="diagram-container">
+        <h2>4. Diagrama BPMN (Flujo de Reembolsos)</h2>
+        <div class="mermaid">
+            flowchart TD
+                subgraph Cliente
+                    C1(Solicita reembolso)
+                    C2{¿Acepta el reembolso ofertado?}
+                    C3(Evento continúa con fecha programada)
+                    C4(Solicitud actualizada: Reembolso Aceptado)
+                end
+
+                subgraph Sistema Pixa
+                    S1{Verifica política de anticipación}
+                    S2(Aplica Reembolso 100%)
+                    S3(Aplica Reembolso 85% y habilita reagendar)
+                    S4(Aplica Reembolso 50%)
+                    S5(Aplica Reembolso 35%)
+                    S6(Solicitud Inválida - 0%)
+                    S7(Procesa transacción financiera)
+                end
+
+                subgraph Módulo Notificaciones
+                    N1(Notifica oferta de reembolso)
+                    N2(Notifica rechazo de reembolso)
+                    N3(Envía Notificación Final de estatus)
+                end
+
+                %% Flujo Principal
+                C1 --> S1
+                S1 -- ">= 30 días" --> S2
+                S1 -- "20 a 30 días" --> S3
+                S1 -- "10 a 20 días" --> S4
+                S1 -- "3 a 10 días" --> S5
+                S1 -- "< 3 días" --> S6
+
+                S2 & S3 & S4 & S5 --> N1
+                S6 --> N2
+
+                N1 --> C2
+                N2 --> C3
+
+                C2 -- "Sí acepta" --> S7
+                C2 -- "No acepta" --> C3
+
+                S7 --> C4
+                C4 --> N3
+                C3 --> N3
+        </div>
+    </div>
+</body>
+</html>

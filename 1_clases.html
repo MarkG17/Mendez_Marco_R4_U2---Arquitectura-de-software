@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>1. Diagrama de Clases - Pixa</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; padding: 40px; display: flex; justify-content: center; }
+        .diagram-container { background-color: #ffffff; border: 1px solid #dcdcdc; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 30px; width: 100%; max-width: 800px; text-align: center; }
+        h2 { color: #2c3e50; font-size: 22px; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #2c3e50; padding-bottom: 10px; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ theme: 'base', themeVariables: { primaryColor: '#ffffff', primaryTextColor: '#2c3e50', primaryBorderColor: '#2c3e50', lineColor: '#2c3e50', fontFamily: 'Segoe UI' }});
+    </script>
+</head>
+<body>
+    <div class="diagram-container">
+        <h2>1. Diagrama de Clases (Estructura)</h2>
+        <div class="mermaid">
+            classDiagram
+                class Cliente {
+                    +String nombre
+                    +String telefono
+                    +String correoElectronico
+                    +iniciarSolicitud()
+                }
+                class Evento {
+                    +int numPersonas
+                    +String tipoEvento
+                    +Date fechaHora
+                    +String domicilio
+                    +calcularEstimadoPizzas()
+                    +confirmarEvento()
+                }
+                class Pizza {
+                    +String especialidad
+                    +seleccionarPizza()
+                }
+                class Actividad {
+                    +String tipoRecreativa
+                    +activarActividad()
+                }
+                class Solicitud {
+                    +String estatus
+                    +String metodoPago
+                    +generarTicket()
+                    +procesarReembolso()
+                }
+                Cliente "1" -- "1..*" Evento : crea
+                Evento "1" *-- "1..*" Pizza : incluye
+                Evento "1" *-- "0..*" Actividad : puede incluir
+                Evento "1" -- "1" Solicitud : genera
+        </div>
+    </div>
+</body>
+</html>

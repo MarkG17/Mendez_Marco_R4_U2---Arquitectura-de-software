@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>2. Diagrama Casos de Uso - Pixa</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; padding: 40px; display: flex; justify-content: center; }
+        .diagram-container { background-color: #ffffff; border: 1px solid #dcdcdc; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); padding: 30px; width: 100%; max-width: 900px; text-align: center; }
+        h2 { color: #2c3e50; font-size: 22px; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #2c3e50; padding-bottom: 10px; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ theme: 'base', themeVariables: { primaryColor: '#ffffff', primaryTextColor: '#2c3e50', primaryBorderColor: '#2c3e50', lineColor: '#2c3e50', secondaryColor: '#f4f7f6', tertiaryColor: '#e1f5fe', fontFamily: 'Segoe UI' }});
+    </script>
+</head>
+<body>
+    <div class="diagram-container">
+        <h2>2. Diagrama de Casos de Uso (Comportamiento)</h2>
+        <div class="mermaid">
+            flowchart LR
+                Actor1((Usuario/Cliente))
+                
+                subgraph Sistema Pixa
+                    UC1([1. Iniciar sesión / Crear solicitud])
+                    UC2([2. Personalizar evento y pizzas])
+                    UC3([3. Confirmar fecha, domicilio y pago])
+                    UC4([4. Recibir seguimiento y ticket])
+                end
+
+                Actor2((Módulo de Pago))
+                Actor3((Módulo de Notificaciones))
+                Actor4((Proveedores de Pizza))
+
+                Actor1 --> UC1
+                Actor1 --> UC2
+                Actor1 --> UC3
+                Actor1 --> UC4
+
+                UC3 -.-> Actor2
+                UC4 -.-> Actor3
+                Actor3 -.-> Actor4
+        </div>
+    </div>
+</body>
+</html>
